@@ -648,7 +648,7 @@ src="https://www.facebook.com/tr?id=1105197888835484&ev=PageView&noscript=1"
     }
   </style>
 </head>
-<body oncontextmenu="return false" ondragstart="return false" onselectstart="return false">
+<body>
 
   <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NJLZVLLM"
@@ -1154,7 +1154,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         const modal = document.getElementById('videoModal');
         const iframe = document.getElementById('youtubeIframe');
         modal.style.display = 'none';
-        iframe.src = ''; // src를 비워야 팝업을 닫았을 때 영상 소리가 꺼짐
+        iframe.src = 'about:blank'; // 팝업을 닫으면 영상 소리·로드가 멈추도록 빈 문서로 이동
         document.body.style.overflow = 'auto'; // 스크롤 복원
     }
 
@@ -1205,23 +1205,27 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       header.classList.toggle('scrolled', window.scrollY > 60);
     });
 
-    document.addEventListener('contextmenu', function(e) {
-        e.preventDefault();
-        return false;
-    }, true);
+    /* 프론트엔드 보호 — 입력창(input·textarea·select·label·contenteditable) 안에서는
+       텍스트 편집(선택·복사·붙여넣기·우클릭)을 막지 않습니다. (하이셀렉트와 동일 규칙) */
+    (function () {
+        var EDITABLE = 'input, textarea, select, option, label, [contenteditable="true"]';
+        function editable(t) { return !!(t && t.closest && t.closest(EDITABLE)); }
 
-    document.addEventListener('dragstart', function(e) { e.preventDefault(); return false; });
-    document.addEventListener('selectstart', function(e) { e.preventDefault(); return false; });
-
-    document.addEventListener('keydown', function(e) {
-        if (
-            e.key === 'F12' || 
-            (e.ctrlKey && (e.key === 'u' || e.key === 'U' || e.key === 's' || e.key === 'S' || e.key === 'c' || e.key === 'C'))
-        ) {
-            e.preventDefault();
-            return false;
-        }
-    });
+        document.addEventListener('contextmenu', function(e) { if (!editable(e.target)) e.preventDefault(); }, true);
+        document.addEventListener('dragstart', function(e) { if (!editable(e.target)) e.preventDefault(); }, true);
+        document.addEventListener('selectstart', function(e) { if (!editable(e.target)) e.preventDefault(); }, true);
+        document.addEventListener('copy', function(e) { if (!editable(e.target) && !editable(document.activeElement)) e.preventDefault(); }, true);
+        document.addEventListener('cut', function(e) { if (!editable(e.target) && !editable(document.activeElement)) e.preventDefault(); }, true);
+        document.addEventListener('keydown', function(e) {
+            var k = (e.key || '').toLowerCase();
+            var mod = e.ctrlKey || e.metaKey;
+            var block = (k === 'f12') ||
+              (mod && !e.altKey && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) ||
+              (mod && !e.shiftKey && !e.altKey && k === 'u') ||
+              (e.metaKey && e.altKey && (k === 'i' || k === 'j' || k === 'c'));
+            if (block) { e.preventDefault(); e.stopPropagation(); return false; }
+        }, true);
+    })();
 </script>
 </body>
 </html>
