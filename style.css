@@ -33,6 +33,28 @@ header.scrolled {
   border-bottom: 1px solid var(--border);
 }
 .logo img { height: 42px; width: auto; }
+
+/* 상단 메뉴(가이드) */
+.header-right { display: flex; align-items: center; gap: 18px; }
+.header-nav { display: flex; align-items: center; gap: 16px; }
+.header-nav a {
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: #dfbc7c;
+  padding: 8px 2px;
+  border-bottom: 1px solid transparent;
+  transition: color .25s, border-color .25s;
+  white-space: nowrap;
+}
+.header-nav a:hover { color: #f0d9a4; border-bottom-color: #dfbc7c; }
+.header-nav a[aria-current="page"] { color: #f0d9a4; border-bottom-color: #dfbc7c; }
+@media (max-width: 768px) {
+  .header-right { gap: 10px; }
+  .header-nav { gap: 10px; }
+  .header-nav a { font-size: 0.82rem; letter-spacing: 0.04em; }
+}
 .btn-call {
   border: 1px solid var(--gold);
   color: var(--gold);
