@@ -149,7 +149,7 @@ src="https://www.facebook.com/tr?id=1105197888835484&ev=PageView&noscript=1"
             "name": "분양가와 대출 등 금융 조건은 어떻게 되나요?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "분양가와 대출 한도·금리 등 금융 조건은 타입·호실 및 개인의 신용도와 정책에 따라 달라집니다. 구체적인 내용은 페이지 하단에서 방문 예약 또는 1:1 상담을 신청하시면 전담 상담원을 통해 확인하실 수 있으며, 공식 모집공고문 PDF(https://theparksideseoul.com/suites_resource/files/notice_250710.pdf)에서도 확인하실 수 있습니다."
+              "text": "분양가와 대출 한도·금리 등 금융 조건은 타입·호실 및 개인의 신용도와 정책에 따라 달라집니다. 구체적인 내용은 페이지 하단에서 방문 예약 또는 1:1 상담을 신청하시면 전담 상담원을 통해 확인하실 수 있으며, 공식 모집공고문 PDF ↗에서도 확인하실 수 있습니다."
             }
           },
           {
@@ -1331,6 +1331,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               (e.metaKey && e.altKey && (k === 'i' || k === 'j' || k === 'c'));
             if (block) { e.preventDefault(); e.stopPropagation(); return false; }
         }, true);
+    })();
+
+    /* 06-1 · FAQ 아코디언 한 번에 1개만 열림 */
+    (function () {
+        var faqItems = Array.prototype.slice.call(document.querySelectorAll('#faq details.faq-item'));
+        faqItems.forEach(function (d) {
+            d.addEventListener('toggle', function () {
+                if (d.open) faqItems.forEach(function (o) { if (o !== d) o.open = false; });
+            });
+        });
     })();
 
     /* 07 · FLOOR PLAN 타입 탭 전환 */
