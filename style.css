@@ -561,8 +561,8 @@ footer .copy {
     word-break: keep-all;
 }
 
-/* CTA(#contact) 앵커 이동 시 고정 헤더에 가리지 않도록 */
-#contact { scroll-margin-top: 110px; }
+/* 앵커 이동(#floorplan · #contact) 시 고정 헤더에 가리지 않도록 */
+#floorplan, #contact { scroll-margin-top: 110px; }
 
 @media (max-width: 768px) {
     .floorplan-section { padding: 50px 15px !important; }
@@ -594,5 +594,5 @@ footer .copy {
     .fp-area-key dd { font-size: 1.08rem; }
     .fp-cta { font-size: 0.94rem; padding: 14px 12px; }
     .fp-note { font-size: 0.76rem; margin-top: 10px; }
-    #contact { scroll-margin-top: 64px; }
+    #floorplan, #contact { scroll-margin-top: 64px; }
 }
