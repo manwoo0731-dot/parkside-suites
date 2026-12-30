@@ -1,0 +1,84 @@
+/* =====================================================================
+   상담 폼 공통 강화 (2026-12-31) — 관심/문의 유형 1탭 · 방문 희망일 칩 + 펼침 달력
+   기본: 밝은 배경의 상담 카드용(리브셀렉트 · 파크레스트 해남 · 제일풍경채 포에듀)
+   .interest-form: 어두운 배경의 더 파크사이드 스위트 폼용
+   ===================================================================== */
+.fx-block { display: grid; gap: 13px; margin: 14px 0 14px; }
+.fx-group { display: grid; gap: 7px; }
+.fx-label { margin: 0; font-size: 13px; font-weight: 700; line-height: 1.4; color: #162642; }
+.fx-opt { margin-left: 4px; font-size: 11px; font-weight: 600; color: #6a7a8e; letter-spacing: 0; }
+.fx-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.fx-chip {
+  appearance: none; -webkit-appearance: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 34px; padding: 7px 12px;
+  border: 1px solid #cfd8e3; border-radius: 999px;
+  background: #fff; color: #2a3a4d;
+  font-family: inherit; font-size: 13px; font-weight: 600; line-height: 1.2;
+  white-space: nowrap; cursor: pointer;
+  transition: border-color .15s, background-color .15s, color .15s;
+}
+.fx-chip:hover { border-color: #7a8ca3; }
+.fx-chip[aria-checked="true"] { border-color: #162642; background: #162642; color: #fff; }
+.fx-chip:focus-visible { outline: 2px solid #2f8fe0; outline-offset: 2px; }
+
+.fx-cal {
+  width: 100%; max-width: 320px;
+  padding: 10px 10px 8px;
+  border: 1px solid #d5dce6; border-radius: 10px;
+  background: #fff; box-shadow: 0 8px 22px rgba(13, 26, 47, .08);
+}
+.fx-cal[hidden] { display: none !important; }
+.fx-cal__top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.fx-cal__title { font-size: 13.5px; font-weight: 800; color: #162642; letter-spacing: -.01em; }
+.fx-cal__nav {
+  appearance: none; -webkit-appearance: none;
+  width: 30px; height: 30px; padding: 0;
+  border: 1px solid #d5dce6; border-radius: 8px;
+  background: #fff; color: #162642; font-family: inherit; font-size: 17px; line-height: 1; cursor: pointer;
+}
+.fx-cal__nav:disabled { opacity: .3; cursor: default; }
+.fx-cal__nav:focus-visible { outline: 2px solid #2f8fe0; outline-offset: 1px; }
+.fx-cal__wd, .fx-cal__grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; }
+.fx-cal__wd span { padding: 4px 0; font-size: 11px; font-weight: 700; color: #6a7a8e; }
+.fx-cal__wd span:first-child { color: #c0392b; }
+.fx-day {
+  appearance: none; -webkit-appearance: none;
+  height: 34px; padding: 0; border: 1px solid transparent; border-radius: 8px;
+  background: transparent; color: #1c2c44;
+  font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer;
+}
+.fx-day:hover:not(:disabled) { background: #eef3f9; }
+.fx-day.is-off, .fx-day:disabled { color: #b6c1cf; cursor: default; }
+.fx-day.is-today { box-shadow: inset 0 0 0 1px #9fb3ca; }
+.fx-day.is-selected { background: #162642; border-color: #162642; color: #fff; }
+.fx-day:focus-visible { outline: 2px solid #2f8fe0; outline-offset: 1px; }
+.fx-cal__picked { margin: 6px 0 0; font-size: 12px; font-weight: 700; line-height: 1.4; color: #162642; }
+.fx-cal__picked:empty { display: none; }
+
+@media (max-width: 420px) {
+  .fx-chip { min-height: 32px; padding: 6px 10px; font-size: 12.5px; }
+  .fx-cal { max-width: 100%; }
+}
+
+/* ---------------------------------------------------------------------
+   더 파크사이드 스위트 (어두운 폼)
+   --------------------------------------------------------------------- */
+.interest-form .fx-block { gap: 13px; margin: 15px 0 15px; }
+.interest-form .fx-label { font-size: .9rem; font-weight: 500; color: #ddd; }
+.interest-form .fx-opt { color: #999; }
+.interest-form .fx-chip { border-color: #444; background: #262626; color: #ddd; font-size: .88rem; font-weight: 500; }
+.interest-form .fx-chip:hover { border-color: #dfbc7c; }
+.interest-form .fx-chip[aria-checked="true"] { border-color: #dfbc7c; background: #dfbc7c; color: #1a1a1a; font-weight: 700; }
+.interest-form .fx-chip:focus-visible { outline-color: #dfbc7c; }
+.interest-form .fx-cal { border-color: #444; background: #1f1f1f; box-shadow: 0 10px 24px rgba(0, 0, 0, .45); }
+.interest-form .fx-cal__title { color: #fff; }
+.interest-form .fx-cal__nav { border-color: #444; background: #262626; color: #dfbc7c; }
+.interest-form .fx-cal__wd span { color: #9a9a9a; }
+.interest-form .fx-cal__wd span:first-child { color: #e07a6b; }
+.interest-form .fx-day { color: #eee; }
+.interest-form .fx-day:hover:not(:disabled) { background: #2c2c2c; }
+.interest-form .fx-day.is-off, .interest-form .fx-day:disabled { color: #5a5a5a; }
+.interest-form .fx-day.is-today { box-shadow: inset 0 0 0 1px #dfbc7c; }
+.interest-form .fx-day.is-selected { background: #dfbc7c; border-color: #dfbc7c; color: #111; }
+.interest-form .fx-cal__picked { color: #dfbc7c; }
